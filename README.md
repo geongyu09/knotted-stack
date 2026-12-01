@@ -11,6 +11,7 @@
 | 위임 | `skills/delegate/` | 위임 스킬, 작업자 규칙 `worker.md`, 프로필 `profiles.json`, 실행기 `scripts/agent.sh`입니다. |
 | 설명 | `skills/how/`, `skills/why/`, `skills/teach/` | 동작 방식, 결정의 근거, 둘을 엮은 설명입니다. |
 | 커밋 | `skills/commit/` | 변경 사항을 확인해 커밋 메시지를 제안하고, 승인을 받은 뒤 커밋과 푸시를 합니다. |
+| 면접 | `skills/interview-bundle/` | 이력서와 공고 같은 재료를 받아 면접관 지침, 질문지, 재료 원문을 모의 면접용 md 파일 하나로 묶습니다. |
 | 글쓰기 | `skills/writing-draft-outline/`, `skills/writing-draft-actualization/`, `skills/proofread/`, `skills/humanize-korean/` | 개요, 본문 작성, 첨삭, AI 문체 제거입니다. |
 | 글쓰기 에이전트 | `agents/` | 문장 흐름 편집, 문장 비평, humanize 3종입니다. |
 | 글쓰기 규칙 | `rules/writing-rules.md`, `hooks/check-banned-patterns.sh`, `hooks/banned-patterns.txt` | 규칙 문서와, `.md`를 쓰거나 고칠 때 금지 표현을 막는 훅입니다. |
@@ -38,6 +39,5 @@ claude plugin validate .
 
 ## 가져온 자료
 
-- `skills/how`, `skills/why`, `skills/teach`는 pstack(MIT, Lauren Tan, Michael Denyer)에서 가져와 고쳤습니다.
 - `skills/knot-mode/ponytail.md`는 ponytail(MIT, DietrichGebert)에서 가져왔습니다.
 - 라이선스 원문은 `licenses/`에 있습니다.

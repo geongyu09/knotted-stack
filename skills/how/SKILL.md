@@ -18,5 +18,3 @@ For a small question you can answer by reading a few files, explore and explain 
 ## 2. Present
 
 Present the agent's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.
-
-<!-- 출처: pstack (MIT, Lauren Tan, Michael Denyer). licenses/LICENSE-pstack 참고. -->

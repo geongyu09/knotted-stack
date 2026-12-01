@@ -18,5 +18,3 @@ Teach sits on top of `how` and `why`. Get your bearings on what the work is and 
 Write every response in Korean, the way you'd explain it to a colleague. Before writing, read `rules/writing-rules.md` at the plugin root (two folders above this file) and follow it, including its banned patterns. State the concrete mechanism, not a metaphor, a framing, or a preview of what is coming. Give each concept one name and keep it. The words in these steps are directions to you, not labels to print. Don't echo the structure as headers or stock phrases.
 
 **Reply:** the explanation itself, never a report about what you did or delivered. Lead with the main point, then the plain account of what it is, how it works, and why, and the threads worth chasing with `how` or `why`.
-
-<!-- 출처: pstack (MIT, Lauren Tan, Michael Denyer). licenses/LICENSE-pstack 참고. -->

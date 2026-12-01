@@ -14,6 +14,7 @@ knotted-stack이 설치되어 있습니다. 플러그인 폴더는 `{{ROOT}}`입
 | 한글 산문을 새로 완성한 뒤 다듬기 | `knotted-stack:sentence-flow-editor` 에이전트, 다음에 `knotted-stack:humanize-korean` |
 | 글 첨삭 | `knotted-stack:proofread` |
 | 커밋이나 푸시 요청 | `knotted-stack:commit` |
+| 면접 묶음, 모의 면접 파일, 면접 질문 요청 | `knotted-stack:interview-bundle` |
 
 한 파일 안에서 끝나는 코드 수정과 한 줄 수정은 스킬 없이 직접 처리하되 `{{ROOT}}/skills/knot-mode/ponytail.md`의 규칙을 따르고, 실제 결과물로 확인합니다.
 

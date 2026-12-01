@@ -28,5 +28,17 @@
     "model": "claude-haiku-5-5",
     "effort": "medium",
     "notes": "절차가 정해진 간단한 작업(로그 요약, 분류, 정보 추출)에 사용합니다."
+  },
+  "출처 사냥꾼": {
+    "provider": "claude",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "notes": "웹에서 자료를 조사할 때 사용합니다. 문장마다 출처 URL을 붙입니다. 확인하지 못한 내용은 쓰지 않습니다."
+  },
+  "기록 발굴꾼": {
+    "provider": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "notes": "프로젝트나 볼트 안에 흩어진 자료를 찾아 모을 때 사용합니다. 원문을 고치지 않고 파일 경로와 함께 인용합니다. 해석은 덧붙이지 않습니다."
   }
 }
