@@ -9,11 +9,14 @@ FILE=$(echo "$INPUT" | jq -r '.tool_input.file_path // .tool_response.filePath /
 [[ "$FILE" == *.md ]] || exit 0
 
 # 제외: 플러그인 자신의 폴더(규칙/스킬/에이전트 문서가 금지 표현을 예시로 담는다).
-# 마켓플레이스 설치 시 캐시 경로와 원본 저장소 경로가 달라서 원본 저장소도 함께 제외한다.
+# 마켓플레이스 설치 시 캐시 경로와 원본 저장소 경로가 달라서, 파일이 든 git 저장소가
+# knotted-stack 원본(plugin.json의 name)이면 함께 제외한다.
 PLUGIN_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 case "$FILE" in
-  "$PLUGIN_ROOT"/*|"$HOME/Documents/Coding/knotted-stack"/*) exit 0 ;;
+  "$PLUGIN_ROOT"/*) exit 0 ;;
 esac
+REPO="$(git -C "$(dirname "$FILE")" rev-parse --show-toplevel 2>/dev/null)"
+[ -n "$REPO" ] && grep -q '"name": "knotted-stack"' "$REPO/.claude-plugin/plugin.json" 2>/dev/null && exit 0
 
 # 제외: 규칙/설정 파일 자체, 시스템 문서, 사용자 원문 보존 영역
 # CLAUDE.md·profile/index.md 등 프로젝트 지침 문서는 anti-pattern 예시(대시 등)를

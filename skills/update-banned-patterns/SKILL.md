@@ -1,27 +1,26 @@
 ---
-description: ~/Documents/Coding/knotted-stack/rules/writing-rules.md의 금지 패턴을 읽어 check-banned-patterns 훅의 banned-patterns.txt를 동기화한다
+description: 플러그인의 rules/writing-rules.md에 있는 금지 패턴을 읽어 check-banned-patterns 훅의 banned-patterns.txt를 동기화한다
 argument-hint: "[--dry-run]"
 allowed-tools: Bash(cat:*), Bash(grep:*), Bash(wc:*), Bash(diff:*), Bash(cp:*), Read, Edit, Write
 ---
 
 # 금지 패턴 훅 동기화
 
-`~/Documents/Coding/knotted-stack/rules/writing-rules.md`에 적힌 금지 표현 목록과 `PostToolUse(Write|Edit)` 훅이 사용하는 정규식 목록 `~/Documents/Coding/knotted-stack/hooks/banned-patterns.txt`를 비교하여, 규칙 문서에는 있는데 훅에는 빠진 표현을 정규식으로 추가하고, 규칙 문서에서 사라진 표현의 정규식은 사용자 확인 후 제거한다. 두 파일은 플러그인 원본 저장소에 있으므로 수정 후 플러그인을 업데이트해야 반영된다(`claude plugin update knotted-stack@knotted-stack`).
+`<ROOT>/rules/writing-rules.md`에 적힌 금지 표현 목록과 `PostToolUse(Write|Edit)` 훅이 사용하는 정규식 목록 `<ROOT>/hooks/banned-patterns.txt`를 비교하여, 규칙 문서에는 있는데 훅에는 빠진 표현을 정규식으로 추가하고, 규칙 문서에서 사라진 표현의 정규식은 사용자 확인 후 제거한다.
+
+`<ROOT>`는 플러그인 루트이며, 이 스킬의 Base directory에서 두 단계 위 폴더다. 현재 작업 디렉터리가 knotted-stack 원본 저장소(`.claude-plugin/plugin.json`의 `name`이 `knotted-stack`)이면 그 저장소를 `<ROOT>`로 쓴다. 설치된 플러그인 폴더를 고치면 바로 반영되지만 `claude plugin update knotted-stack@knotted-stack` 때 덮어써지므로, 유지하려면 원본 저장소에도 반영해야 한다.
 
 인자: `$ARGUMENTS`
 - `--dry-run`이 포함되어 있으면 변경 계획(추가·삭제·건너뜀 표)만 보고하고 파일은 수정하지 않는다.
 - 인자가 없으면 추가는 바로 적용하고, 삭제는 사용자에게 확인받은 뒤 적용한다.
 
-## 현재 상태 (자동 주입)
+## 현재 상태 읽기
 
-### 규칙 문서 `~/Documents/Coding/knotted-stack/rules/writing-rules.md`
-!`cat ~/Documents/Coding/knotted-stack/rules/writing-rules.md`
+`Read`로 아래 세 파일을 읽는다.
 
-### 훅 패턴 목록 `~/Documents/Coding/knotted-stack/hooks/banned-patterns.txt` (줄 번호 포함)
-!`cat -n ~/Documents/Coding/knotted-stack/hooks/banned-patterns.txt`
-
-### 훅 스크립트 `~/Documents/Coding/knotted-stack/hooks/check-banned-patterns.sh`
-!`cat ~/Documents/Coding/knotted-stack/hooks/check-banned-patterns.sh`
+- `<ROOT>/rules/writing-rules.md`
+- `<ROOT>/hooks/banned-patterns.txt`
+- `<ROOT>/hooks/check-banned-patterns.sh`
 
 ## 동작 순서
 
@@ -59,12 +58,12 @@ allowed-tools: Bash(cat:*), Bash(grep:*), Bash(wc:*), Bash(diff:*), Bash(cp:*), 
 
 `--dry-run`이면 5단계 보고만 하고 끝낸다. 아니면 다음을 수행한다.
 
-1. `cp ~/Documents/Coding/knotted-stack/hooks/banned-patterns.txt ~/Documents/Coding/knotted-stack/hooks/banned-patterns.txt.bak`으로 백업한다.
+1. `cp <ROOT>/hooks/banned-patterns.txt <ROOT>/hooks/banned-patterns.txt.bak`으로 백업한다.
 2. 추가 패턴은 파일 끝에 한 줄씩 붙인다. 기존 줄의 순서는 바꾸지 않는다.
 3. 삭제 후보가 있으면 목록을 보여 주고 사용자 확인을 받은 뒤에만 지운다.
 4. 검증을 두 가지로 한다.
-   - 문법 검사: 새로 추가한 각 줄에 대해 `grep -E -e '<패턴>' /dev/null` 실행 후 종료 코드가 2이면 정규식 오류이므로 고친다. 파일 전체에 대해서도 `grep -E -f ~/Documents/Coding/knotted-stack/hooks/banned-patterns.txt /dev/null`로 한 번 더 확인한다.
-   - 오탐 검사: `grep -rE -c -f ~/Documents/Coding/knotted-stack/hooks/banned-patterns.txt.bak wiki/ raw/ docs/`와 새 파일로 같은 명령을 돌려 매치 수를 비교하고, 새 패턴 하나가 수십 건 이상 새로 잡히면 그 패턴이 잡은 문장을 `grep -rnE '<패턴>' wiki/ raw/ docs/ | head`로 확인하여 정상 문장이 섞여 있으면 패턴을 좁힌다. 현재 프로젝트에 `wiki/`, `raw/`, `docs/`가 없으면 오탐 검사에 쓸 글 폴더를 사용자에게 한 번 묻는다.
+   - 문법 검사: 새로 추가한 각 줄에 대해 `grep -E -e '<패턴>' /dev/null` 실행 후 종료 코드가 2이면 정규식 오류이므로 고친다. 파일 전체에 대해서도 `grep -E -f <ROOT>/hooks/banned-patterns.txt /dev/null`로 한 번 더 확인한다.
+   - 오탐 검사: `grep -rE -c -f <ROOT>/hooks/banned-patterns.txt.bak wiki/ raw/ docs/`와 새 파일로 같은 명령을 돌려 매치 수를 비교하고, 새 패턴 하나가 수십 건 이상 새로 잡히면 그 패턴이 잡은 문장을 `grep -rnE '<패턴>' wiki/ raw/ docs/ | head`로 확인하여 정상 문장이 섞여 있으면 패턴을 좁힌다. 현재 프로젝트에 `wiki/`, `raw/`, `docs/`가 없으면 오탐 검사에 쓸 글 폴더를 사용자에게 한 번 묻는다.
 5. 검증이 끝나면 `.bak` 파일을 지운다. 검증에 실패하면 `.bak`을 되돌리고 원인을 보고한다.
 
 ### 5. 보고
