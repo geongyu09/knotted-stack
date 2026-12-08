@@ -16,7 +16,7 @@
 | 면접 | `skills/interview-bundle/` | 이력서와 공고 같은 재료를 받아 면접관 지침, 질문지, 재료 원문을 모의 면접용 md 파일 하나로 묶습니다. |
 | 글쓰기 | `skills/writing-draft-outline/`, `skills/writing-draft-actualization/`, `skills/proofread/`, `skills/humanize-korean/` | 개요, 본문 작성, 첨삭, AI 문체 제거입니다. |
 | 글쓰기 에이전트 | `agents/` | 문장 흐름 편집, 문장 비평, humanize 3종입니다. |
-| 글쓰기 규칙 | `rules/writing-rules.md`, `hooks/check-banned-patterns.sh`, `hooks/banned-patterns.txt` | 규칙 문서와, `.md`를 쓰거나 고칠 때 금지 표현을 막는 훅입니다. |
+| 글쓰기 규칙 | `rules/writing-rules.md`, `hooks/check-banned-patterns.sh`, `hooks/check-banned-reply.sh`, `hooks/reply-check-mode.sh`, `hooks/prose-lines.awk`, `hooks/banned-patterns.txt` | 규칙 문서와, `.md`를 쓰거나 고칠 때와 답변을 마칠 때 금지 표현을 막는 훅입니다. |
 | 규칙 관리 | `skills/add-banned-pattern/`, `skills/update-banned-patterns/` | 금지 표현 추가와 훅 정규식 동기화입니다. |
 
 ## 설치
@@ -27,6 +27,19 @@
 ```
 
 새 버전을 받으려면 `claude plugin update knotted-stack@knotted-stack`을 실행합니다.
+
+## 답변 검사 모드
+
+답변을 마칠 때 금지 표현을 검사하는 Stop 훅은 기본으로 켜져 있습니다. 위반이 나오면 원래 답변 뒤에 고친 답변이 한 번 더 출력됩니다. 모드는 사용자가 채팅창에 표의 문장을 입력할 때만 UserPromptSubmit 훅이 바꾸며, 모델은 이 훅을 실행할 수 없습니다. 입력한 문장은 모델에 전달되지 않고 결과만 화면에 표시되며, 모든 프로젝트에 적용됩니다.
+
+| 입력 | 모드 |
+| --- | --- |
+| `답변 검사 켜줘` | 켜짐: 위반하면 답변을 다시 쓰게 합니다. |
+| `답변 검사 경고로 바꿔줘` | 경고: 답변은 다시 쓰지 않고 위반 표현만 알립니다. |
+| `답변 검사 꺼줘` | 꺼짐: 검사하지 않습니다. |
+| `답변 검사 상태` | 지금 모드를 보여 줍니다. |
+
+"답변 검사" 대신 "금지 표현 검사"나 "금지 패턴 검사"라고 써도 되고, "꺼 줘", "끄자", "꺼줄래?"처럼 어미를 바꿔도 됩니다. 메시지 전체가 이 요청 문장 한 줄일 때만 반응하므로 "답변 검사를 끄면 어떻게 돼?" 같은 질문에는 반응하지 않습니다. 모드는 `~/.knotted-stack/reply-check`에 저장됩니다.
 
 ## 라이선스
 
