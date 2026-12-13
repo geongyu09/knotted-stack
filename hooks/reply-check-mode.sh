@@ -1,7 +1,7 @@
 #!/bin/bash
 # UserPromptSubmit hook — 사용자가 "답변 검사 꺼줘"처럼 직접 요청할 때만 답변 검사 모드를 바꾼다.
 # 모델은 이 훅을 부를 수 없으므로, 훅에 막힌 모델이 스스로 검사를 끄지 못한다.
-# 모드 파일은 check-banned-reply.sh가 답변을 마칠 때마다 읽는다. 파일이 없으면 on이다.
+# 모드 파일은 check-banned-reply.sh가 답변을 마칠 때마다 읽는다. 파일이 없으면 off다.
 
 PROMPT=$(jq -r '.prompt // empty')
 # 여러 줄 메시지는 요청 문장이 아니므로 무시한다.
@@ -11,7 +11,7 @@ PROMPT=$(jq -r '.prompt // empty')
 HEAD='^ *((이제|잠깐|다시|일단) )?(답변|금지 ?(표현|패턴)) ?검사 ?(를|는|은)? ?(좀 )?'
 TAIL=' *[.!~]*$'
 MODE_FILE="$HOME/.knotted-stack/reply-check"
-CURRENT=$(cat "$MODE_FILE" 2>/dev/null || echo on)
+CURRENT=$(cat "$MODE_FILE" 2>/dev/null || echo off)
 
 if printf '%s' "$PROMPT" | grep -qE "${HEAD}(꺼|끄)( ?줘| ?주세요| ?줄래\??|자|기)?${TAIL}"; then
   MODE=off
