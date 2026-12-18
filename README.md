@@ -14,6 +14,7 @@
 | 로드맵 | `skills/roadmap-init/` | 기획 문서를 받아 프로젝트에 SSOT 스킬 `spec`, 로드맵 스킬 `roadmap`, SSOT 규칙, 포인터만 담은 CLAUDE.md를 만듭니다. `/knotted-stack:roadmap-init`으로 직접 호출할 때만 실행됩니다. |
 | 유튜브 | `skills/youtube-transcript-extractor/` | 유튜브 링크에서 자막을 텍스트 파일로 뽑고, 문제 정의와 해결 방식을 분석합니다. `youtube-transcript-api`, `beautifulsoup4`, `requests`가 필요합니다. |
 | 면접 | `skills/interview-bundle/` | 이력서와 공고 같은 재료를 받아 면접관 지침, 질문지, 재료 원문을 모의 면접용 md 파일 하나로 묶습니다. |
+| 맛집 | `skills/restaurant-finder/` | 지역, 날짜와 시간, 인원, 메뉴, 음주 여부를 받아 평점과 리뷰, 영업시간, 메뉴 가격을 확인한 식당을 메뉴 종류별 네이버 지도 링크와 인당 가격, 예상 웨이팅 시간으로 정리합니다. |
 | 글쓰기 | `skills/writing-draft-outline/`, `skills/writing-draft-actualization/`, `skills/proofread/`, `skills/humanize-korean/` | 개요, 본문 작성, 첨삭, AI 문체 제거입니다. |
 | 글쓰기 에이전트 | `agents/` | 문장 흐름 편집, 문장 비평, humanize 3종입니다. |
 | 글쓰기 규칙 | `rules/writing-rules.md`, `hooks/check-banned-patterns.sh`, `hooks/check-banned-reply.sh`, `hooks/reply-check-mode.sh`, `hooks/prose-lines.awk`, `hooks/banned-patterns.txt` | 규칙 문서와, `.md`를 쓰거나 고칠 때와 답변을 마칠 때 금지 표현을 막는 훅입니다. |

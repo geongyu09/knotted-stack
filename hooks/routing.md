@@ -16,6 +16,7 @@ knotted-stack이 설치되어 있습니다. 플러그인 폴더는 `{{ROOT}}`입
 | 커밋이나 푸시 요청 | `knotted-stack:commit` |
 | 유튜브 영상 링크의 자막이나 스크립트 추출, 영상 요약 요청 | `knotted-stack:youtube-transcript-extractor` |
 | 면접 묶음, 모의 면접 파일, 면접 질문 요청 | `knotted-stack:interview-bundle` |
+| 지역 맛집, 식당 추천, 밥 먹을 곳 찾기 요청 | `knotted-stack:restaurant-finder` |
 
 한 파일 안에서 끝나는 코드 수정과 한 줄 수정은 스킬 없이 직접 처리하되 `{{ROOT}}/skills/knot-mode/ponytail.md`의 규칙을 따르고, 실제 결과물로 확인합니다.
 
